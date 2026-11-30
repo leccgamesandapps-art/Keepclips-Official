@@ -1,30 +1,11 @@
-# Keepclips Official (V2)
+# Keepclips Official (Project V2) — CLOSED
 
-**Keepclip** — save TikTok videos & photos to your private cloud. Watch and download even if the original is deleted.
+**Status:** Unready / paused.
 
-| Piece | Path | Notes |
-|-------|------|--------|
-| Official website | `/web` | Interview page + APK download |
-| Android app | `/android` | Native Kotlin project — build APK 1.0.0 |
+| Code | Meaning |
+|------|--------|
+| **V1** | Project 1 — web app at https://keepclip.vercel.app |
+| **V2** | Project 2 — this repo (Android path) — **closed for now** |
+| **A1** | Release tag **1.0.0-officialA1** on **V1** |
 
-## URLs
-
-- **V2 site:** https://official-keepclip.vercel.app  
-- **V1 web (locked):** https://keepclip.vercel.app — private / access-code only  
-
-## APK
-
-Put the release APK at:
-
-```
-web/public/downloads/keepclip-1.0.0.apk
-```
-
-Then set `APK_READY = true` in `web/index.html` (or follow the comment there). Until then the download button stays disabled.
-
-## Build Android
-
-Open `/android` in Android Studio (Giraffe+), sync Gradle, run on device/emulator or **Build → Generate Signed Bundle / APK**.
-
-Package: `app.keepclip.official`  
-Min SDK 24 · Target SDK 35 · Kotlin
+Active work: **V1 A1** → repo `tiktok-integration-website` / keepclip.vercel.app
