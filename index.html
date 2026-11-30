@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keepclip Official — private TikTok archive</title>
+  <meta name="description" content="Keepclip saves TikTok videos and photos to your own cloud. Watch and download even if the original is gone. Official Android app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="mark">K</span>
+      <span>Keepclip</span>
+      <span class="pill">Official</span>
+    </a>
+    <nav>
+      <a href="/#about">About</a>
+      <a href="/#how">How it works</a>
+      <a href="/#download">Download</a>
+      <a href="/safety#terms">Terms</a>
+      <a href="/safety#policy">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Android · V2</p>
+      <h1>Your private<br /><em>TikTok archive</em></h1>
+      <p class="lede">
+        Paste a TikTok link. Keepclip stores the video or photo set in <strong>your</strong> cloud.
+        Watch and download anytime — even after the original post is deleted.
+      </p>
+      <div class="ctas">
+        <a class="btn primary" href="/#download">Get the app</a>
+        <a class="btn ghost" href="/#about">For interview</a>
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <h2>Built for real saves</h2>
+      <div class="grid3">
+        <article>
+          <h3>Your cloud</h3>
+          <p>Every save belongs to your account. Other users cannot see or change your library.</p>
+        </article>
+        <article>
+          <h3>Video &amp; photo sets</h3>
+          <p>Single videos and multi-photo TikToks become library items with caption, author, and dates.</p>
+        </article>
+        <article>
+          <h3>Still watchable</h3>
+          <p>If TikTok removes the post, your copy stays playable and downloadable inside Keepclip.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="block muted">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Sign up</strong> with email or TikTok.</li>
+        <li><strong>Paste</strong> a TikTok link.</li>
+        <li><strong>Save</strong> — we archive media to your private cloud.</li>
+        <li><strong>Watch or download</strong> anytime from Saved.</li>
+      </ol>
+    </section>
+
+    <section id="download" class="block download">
+      <h2>Download APK</h2>
+      <p class="version">Version <strong>1.0.0</strong> · Android 7.0+</p>
+      <a id="apk-btn" class="btn primary large disabled" href="/#download" data-ready="false" aria-disabled="true">APK not ready yet</a>
+      <p class="fine">When the build is published, this button will download <code>keepclip-1.0.0.apk</code>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Keepclip Official</span>
+    <span class="dim"><a href="/safety#terms">Terms</a> · <a href="/safety#policy">Privacy</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('apk-btn');
+      if (!btn) return;
+      if (btn.getAttribute('data-ready') === 'true') {
+        btn.classList.remove('disabled');
+        btn.removeAttribute('aria-disabled');
+        btn.textContent = 'Download Keepclip 1.0.0';
+        btn.setAttribute('href', '/downloads/keepclip-1.0.0.apk');
+      } else {
+        btn.addEventListener('click', function (e) { e.preventDefault(); });
+      }
+    })();
+  </script>
+</body>
+</html>
