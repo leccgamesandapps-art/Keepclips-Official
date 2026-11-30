@@ -1,0 +1,1 @@
+# Keepclip release rules
