@@ -12,15 +12,17 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/">
+    <a class="brand" href="/index">
       <span class="mark">K</span>
       <span>Keepclip</span>
       <span class="pill">Official</span>
     </a>
     <nav>
-      <a href="#about">About</a>
-      <a href="#how">How it works</a>
-      <a href="#download">Download</a>
+      <a href="/index#about">About</a>
+      <a href="/index#how">How it works</a>
+      <a href="/index#download">Download</a>
+      <a href="/safety#terms">Terms</a>
+      <a href="/safety#policy">Privacy</a>
     </nav>
   </header>
 
@@ -33,8 +35,8 @@
         Watch and download anytime — even after the original post is deleted.
       </p>
       <div class="ctas">
-        <a class="btn primary" href="#download">Get the app</a>
-        <a class="btn ghost" href="#about">For interview</a>
+        <a class="btn primary" href="/index#download">Get the app</a>
+        <a class="btn ghost" href="/index#about">For interview</a>
       </div>
     </section>
 
@@ -69,11 +71,10 @@
     <section id="download" class="block download">
       <h2>Download APK</h2>
       <p class="version">Version <strong>1.0.0</strong> · Android 7.0+</p>
-      <!-- When APK is ready: set data-ready="true" and href to /downloads/keepclip-1.0.0.apk -->
       <a
         id="apk-btn"
         class="btn primary large disabled"
-        href="#download"
+        href="/index#download"
         data-ready="false"
         aria-disabled="true"
       >APK not ready yet</a>
@@ -83,7 +84,10 @@
 
   <footer>
     <span>© Keepclip Official</span>
-    <span class="dim">V1 web archive is private · V2 is Android-first</span>
+    <span class="dim">
+      <a href="/safety#terms">Terms</a> ·
+      <a href="/safety#policy">Privacy</a>
+    </span>
   </footer>
 
   <script>
@@ -94,6 +98,7 @@
         btn.classList.remove('disabled');
         btn.removeAttribute('aria-disabled');
         btn.textContent = 'Download Keepclip 1.0.0';
+        btn.setAttribute('href', '/downloads/keepclip-1.0.0.apk');
       } else {
         btn.addEventListener('click', function (e) {
           e.preventDefault();
