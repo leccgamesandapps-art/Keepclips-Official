@@ -3,48 +3,97 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Keepclip V2 — closed</title>
-  <meta name="description" content="Keepclip V2 is paused. Use V1 official A1." />
+  <title>Keepclip Official — private TikTok archive</title>
+  <meta name="description" content="Keepclip saves TikTok videos and photos to your own cloud. Official Android app V2." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
-    :root { --paper:#f4efe6; --ink:#0f0d0b; --muted:#7a7164; --accent:#ff4d1a; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      font-family: 'Instrument Sans', system-ui, sans-serif;
-      background: var(--paper); color: var(--ink); padding: 24px;
-    }
-    .card {
-      max-width: 420px; text-align: center;
-      background: #fffdf9; border: 1px solid #d9cfbc; border-radius: 20px;
-      padding: 36px 28px; box-shadow: 0 20px 50px -28px rgba(15,13,11,.4);
-    }
-    .mark {
-      width: 48px; height: 48px; margin: 0 auto 16px; border-radius: 12px;
-      background: var(--ink); color: var(--paper); display: grid; place-items: center;
-      font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 22px;
-    }
-    .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-    h1 { font-family: Fraunces, Georgia, serif; font-size: 2rem; margin: 8px 0 12px; letter-spacing: -.03em; }
-    p { color: var(--muted); line-height: 1.5; margin: 0 0 20px; }
-    a.btn {
-      display: inline-flex; padding: 12px 20px; border-radius: 999px;
-      background: var(--ink); color: #faf6ef; font-weight: 600; text-decoration: none;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="card">
-    <div class="mark">K</div>
-    <p class="kicker">Project V2</p>
-    <h1>Closed for now</h1>
-    <p>
-      V2 (Android / official-keepclip) is <strong>unready</strong> and paused.<br />
-      Active product is <strong>V1 · 1.0.0-officialA1</strong>.
-    </p>
-    <a class="btn" href="https://keepclip.vercel.app/">Open Keepclip V1</a>
-  </div>
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="mark">K</span>
+      <span>Keepclip</span>
+      <span class="pill">V2</span>
+    </a>
+    <nav>
+      <a href="/#about">About</a>
+      <a href="/#how">How it works</a>
+      <a href="/#download">Download</a>
+      <a href="/safety#terms">Terms</a>
+      <a href="/safety#policy">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Android · Project V2</p>
+      <h1>Your private<br /><em>TikTok archive</em></h1>
+      <p class="lede">
+        Paste a TikTok link. Keepclip stores the video or photo set in <strong>your</strong> cloud.
+        Watch and download anytime — even after the original post is deleted.
+      </p>
+      <div class="ctas">
+        <a class="btn primary" href="/#download">Get the app</a>
+        <a class="btn ghost" href="/#about">For interview</a>
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <h2>Built for real saves</h2>
+      <div class="grid3">
+        <article>
+          <h3>Your cloud</h3>
+          <p>Every save belongs to your account. Other users cannot see or change your library.</p>
+        </article>
+        <article>
+          <h3>Video &amp; photo sets</h3>
+          <p>Single videos and multi-photo TikToks become library items with caption, author, and dates.</p>
+        </article>
+        <article>
+          <h3>Still watchable</h3>
+          <p>If TikTok removes the post, your copy stays playable and downloadable inside Keepclip.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="block muted">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Sign up</strong> with email or TikTok.</li>
+        <li><strong>Paste</strong> a TikTok link.</li>
+        <li><strong>Save</strong> — we archive media to your private cloud.</li>
+        <li><strong>Watch or download</strong> anytime from Saved.</li>
+      </ol>
+    </section>
+
+    <section id="download" class="block download">
+      <h2>Download APK</h2>
+      <p class="version">Version <strong>1.0.0</strong> · Android 7.0+</p>
+      <a id="apk-btn" class="btn primary large disabled" href="/#download" data-ready="false" aria-disabled="true">APK not ready yet</a>
+      <p class="fine">When the build is published, this button will download <code>keepclip-1.0.0.apk</code>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Keepclip Official · V2</span>
+    <span class="dim"><a href="/safety#terms">Terms</a> · <a href="/safety#policy">Privacy</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('apk-btn');
+      if (!btn) return;
+      if (btn.getAttribute('data-ready') === 'true') {
+        btn.classList.remove('disabled');
+        btn.removeAttribute('aria-disabled');
+        btn.textContent = 'Download Keepclip 1.0.0';
+        btn.setAttribute('href', '/downloads/keepclip-1.0.0.apk');
+      } else {
+        btn.addEventListener('click', function (e) { e.preventDefault(); });
+      }
+    })();
+  </script>
 </body>
 </html>
