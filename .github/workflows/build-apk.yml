@@ -1,113 +1,19 @@
 name: Build Keepclip APK
 
+# V2 paused — workflow disabled until V2 work resumes
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "android/**"
-      - ".github/workflows/build-apk.yml"
+    inputs:
+      confirm:
+        description: "Type BUILD to run (V2 is paused)"
+        required: true
 
 jobs:
   build:
+    if: github.event.inputs.confirm == 'BUILD'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Install Android command-line tools
+      - name: V2 paused
         run: |
-          set -e
-          ANDROID_SDK_ROOT="$HOME/android-sdk"
-          mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools"
-          curl -fsSL -o /tmp/cmdline-tools.zip \
-            https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
-          unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_SDK_ROOT/cmdline-tools"
-          if [ -d "$ANDROID_SDK_ROOT/cmdline-tools/cmdline-tools" ]; then
-            mv "$ANDROID_SDK_ROOT/cmdline-tools/cmdline-tools" "$ANDROID_SDK_ROOT/cmdline-tools/latest"
-          fi
-          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
-          echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-          echo "$ANDROID_SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
-
-      - name: Accept licenses and install SDK packages
-        run: |
-          set -e
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install \
-            "platform-tools" \
-            "platforms;android-35" \
-            "build-tools;35.0.0"
-
-      - name: Locate Android project
-        id: project
-        run: |
-          if [ -f android/settings.gradle.kts ] || [ -f android/settings.gradle ]; then
-            echo "dir=android" >> "$GITHUB_OUTPUT"
-          elif [ -f settings.gradle.kts ] || [ -f settings.gradle ]; then
-            echo "dir=." >> "$GITHUB_OUTPUT"
-          else
-            echo "::error::No Android Gradle project found under android/"
-            exit 1
-          fi
-
-      - name: Prepare Gradle wrapper
-        working-directory: ${{ steps.project.outputs.dir }}
-        run: |
-          set -e
-          mkdir -p gradle/wrapper
-          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
-            curl -fsSL -o gradle/wrapper/gradle-wrapper.jar \
-              https://github.com/gradle/gradle/raw/v8.11.1/gradle/wrapper/gradle-wrapper.jar
-          fi
-          if [ ! -f gradlew ]; then
-            curl -fsSL -o gradlew \
-              https://raw.githubusercontent.com/gradle/gradle/v8.11.1/gradlew
-          fi
-          chmod +x gradlew
-          if [ ! -f gradle/wrapper/gradle-wrapper.properties ]; then
-            cat > gradle/wrapper/gradle-wrapper.properties << 'EOF'
-distributionBase=GRADLE_USER_HOME
-distributionPath=wrapper/dists
-distributionUrl=https\://services.gradle.org/distributions/gradle-8.11.1-bin.zip
-networkTimeout=10000
-validateDistributionUrl=true
-zipStoreBase=GRADLE_USER_HOME
-zipStorePath=wrapper/dists
-EOF
-          fi
-
-      - name: Create local.properties
-        working-directory: ${{ steps.project.outputs.dir }}
-        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
-
-      - name: Ensure debug keystore
-        working-directory: ${{ steps.project.outputs.dir }}
-        run: |
-          if [ ! -f debug.keystore ]; then
-            keytool -genkeypair -v \
-              -keystore debug.keystore \
-              -storepass android -keypass android \
-              -alias androiddebugkey \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=Android Debug,O=Keepclip,C=PH"
-          fi
-
-      - name: Build debug APK
-        working-directory: ${{ steps.project.outputs.dir }}
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: keepclip-1.0.0-debug
-          path: |
-            android/app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          echo "V2 is paused. Active work is V1 at keepclip.vercel.app"
+          exit 1
